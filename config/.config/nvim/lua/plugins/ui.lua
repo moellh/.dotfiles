@@ -1,4 +1,4 @@
--- Last modified: 2026-11-23
+-- Last modified: 2026-12-03
 -- UI and appearance plugins
 
 -- Description: Colorscheme, visual guides, statusline, notifications, keybindings popup
@@ -304,7 +304,10 @@ return {
                     ["vim.lsp.util.stylize_markdown"] = false,
                     ["cmp.entry.get_documentation"] = false,
                 },
-                hover = { enabled = true, silent = false, view = nil, opts = {} },
+                -- silent: noice asks every client of the buffer and reports each empty
+                -- answer on its own. In notebooks marksman has nothing for code that
+                -- otter-ls (pyright) documents, so K showed "No information available"
+                hover = { enabled = true, silent = true, view = nil, opts = {} },
                 signature = { enabled = true, auto_open = { enabled = true, trigger = true, luasnip = true, throttle = 50 }, view = nil, opts = {} },
                 message = { enabled = true, view = "notify", opts = {} },
                 documentation = { view = "hover", opts = { lang = "markdown", replace = true, render = "plain", format = { "{message}" }, win_options = { concealcursor = "n", conceallevel = 3 } } },
@@ -345,6 +348,7 @@ return {
         "rcarriga/nvim-notify",
         opts = {
             render = "wrapped-compact",
+            stages = "static", -- no fade in / slide out animation
             max_width = 50,
             minimum_width = 10, -- default 50 forces every popup to max_width
         },
