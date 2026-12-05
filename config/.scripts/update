@@ -140,6 +140,38 @@ plan_aur_dependencies() {
     done
 }
 
+# makepkg only verifies source signatures against keys that are already in the
+# keyring; unlike AUR helpers it does not fetch missing ones.  Without this, any
+# PKGBUILD with a validpgpkeys entry whose key is absent aborts the update with
+# "One or more PGP signatures could not be verified".
+import_missing_pgp_keys() {
+    local package_dir=$1 key keyserver keyserver_ok
+    local -a keys
+    local -a keyservers=(hkps://keyserver.ubuntu.com hkps://keys.openpgp.org)
+
+    mapfile -t keys < <(makepkg --dir "$package_dir" --printsrcinfo \
+        | awk -F ' = ' '$1 ~ /^[[:space:]]*validpgpkeys$/ { print $2 }')
+    ((${#keys[@]} > 0)) || return 0
+
+    for key in "${keys[@]}"; do
+        gpg --batch --list-keys -- "$key" &>/dev/null && continue
+
+        keyserver_ok=''
+        for keyserver in "${keyservers[@]}"; do
+            echo "  Importing PGP key ${key} from ${keyserver}."
+            if gpg --batch --keyserver "$keyserver" --recv-keys "$key" &>/dev/null; then
+                keyserver_ok=1
+                break
+            fi
+        done
+
+        if [[ -z "$keyserver_ok" ]]; then
+            echo "  Could not import PGP key ${key}, which is needed to verify the sources of ${package_dir##*/}."
+            return 1
+        fi
+    done
+}
+
 # Build and install a checked-out AUR package base; further arguments go to the
 # installing makepkg.  Finished packages are kept in package_cache, outside the
 # temporary repo_dir, until they are installed, so a failed install (e.g. a sudo
@@ -152,6 +184,8 @@ build_and_install() {
     local package_dest="${package_cache}/${package_base}"
     local staging="${repo_dir}/.staging/${package_base}"
     local package_file expected=0 missing=0
+
+    import_missing_pgp_keys "$package_dir" || return 1
 
     # The debug package is only created when there are symbols to split off.
     while read -r package_file; do
