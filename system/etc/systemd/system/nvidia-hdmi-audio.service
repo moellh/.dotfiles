@@ -1,0 +1,18 @@
+# aspire: the HDMI port hangs off the GTX 1050, whose HDMI audio function 01:00.1
+# is missing after boot (the kernel logs "Enabling HDA controller", yet the GPU's
+# header type stays single-function). Set the HDA enable bit (bit 25 of config
+# register 0x488) and rescan the GPU's bus so the function and its sound card appear.
+[Unit]
+Description=Enable NVIDIA HDMI audio (PCI 01:00.1)
+ConditionPathExists=/sys/bus/pci/devices/0000:01:00.0
+After=systemd-modules-load.service nvidia-resume.service
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setpci -s 01:00.0 0x488.l=0x02000000:0x02000000
+ExecStart=/usr/bin/sh -c '[ -e /sys/bus/pci/devices/0000:01:00.1 ] || echo 1 > /sys/bus/pci/devices/0000:01:00.0/rescan'
+
+[Install]
+WantedBy=multi-user.target
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target

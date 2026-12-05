@@ -18,6 +18,7 @@ nvidia-suspend.service                  # the four nvidia-* units are needed for
 nvidia-resume.service
 nvidia-hibernate.service
 nvidia-suspend-then-hibernate.service
+nvidia-hdmi-audio.service               # unit file in system/etc; HDMI audio on the GTX 1050
 
 [user]
 mpd.service
