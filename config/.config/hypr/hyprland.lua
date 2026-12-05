@@ -306,6 +306,7 @@ hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("rofi -modi emoji -show emoji")) --
 hl.bind("SUPER + F", hl.dsp.exec_cmd(browser)) -- Open browser
 hl.bind("SUPER + G", hl.dsp.exec_cmd("gimp")) -- Open GIMP
 hl.bind("SUPER + H", hl.dsp.exec_cmd("cliphist -preview-width 500 list | rofi -dmenu -i -theme-str 'window {width: 1280px;}' | cliphist decode | wl-copy")) -- Show clipboard history
+hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("~/.config/hypr/ask-hermes.sh")) -- Ask Hermes agent (reply as notification)
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit")) -- Toggle vertical/horizontal split
 hl.bind("SUPER + SHIFT + J", hl.dsp.window.swap({ next = true })) -- Swap windows
 hl.bind("SUPER + K", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort")) -- Show calculator
