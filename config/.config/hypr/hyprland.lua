@@ -34,12 +34,12 @@ local laptopScreen = { output = "eDP-1", mode = "1920x1080@60.02", position = "0
 -- hl.monitor({ output = "HDMI-A-1", mode = "3840x2160@60.00", position = "-960x-2160", scale = 1.5 })
 
 -- On aspire at home, use internal screen and add Lenovo G27q-20 above when connected.
--- hl.monitor({ output = "eDP-1", mode = "1920x1080@60.02", position = "0x0", scale = 1 })
--- hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@144.00", position = "-320x-1440", scale = 1 })
+hl.monitor({ output = "eDP-1", mode = "1920x1080@60.02", position = "0x0", scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@144.00", position = "-320x-1440", scale = 1 })
 
 -- On aspire, use internal screen and mirror onto external screen when connected.
-hl.monitor({ output = "eDP-1", mode = "1920x1080@60.02", position = "0x0", scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "0x0", scale = 1, mirror = "eDP-1" })
+-- hl.monitor({ output = "eDP-1", mode = "1920x1080@60.02", position = "0x0", scale = 1 })
+-- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "0x0", scale = 1, mirror = "eDP-1" })
 
 -- On aspire, mirror internal screen onto Samsung 4K TV at 1080p (preferred 4K only runs at 30Hz over its HDMI).
 -- hl.monitor({ output = "eDP-1", mode = "1920x1080@60.02", position = "0x0", scale = 1 })
