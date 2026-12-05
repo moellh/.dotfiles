@@ -456,3 +456,4 @@ python-pynvim, Nvim Python extension stuff
 python-jupytext, Jupytext nvim plugin
 python-cairosvg, Molten SVG outputs
 python-pyperclip, Molten clipboard
+artcraft-launcher, Artcraft
