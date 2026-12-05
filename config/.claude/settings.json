@@ -1,4 +1,8 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
@@ -26,8 +30,5 @@
   "theme": "auto",
   "autoCompactEnabled": true,
   "voiceEnabled": true,
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+  "awaySummaryEnabled": false
 }
