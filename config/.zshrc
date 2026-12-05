@@ -63,7 +63,8 @@ bindkey "^[[B" down-line-or-beginning-search
 
 alias dark='ln -sfn Catppuccin-Mocha.conf ~/.config/kitty/current-theme.conf && kill -SIGUSR1 $(pgrep kitty) && reload_tmux '
 alias grep="grep --color=always"
-alias agent="ssh -t hermes 'bash -lc hermes'"
+# Forward $TMUX so hermes wraps kitty image escapes for tmux passthrough (display.inline_images: kitty)
+alias agent='ssh -t hermes "${TMUX:+TMUX=$TMUX }bash -lc hermes"'
 alias icat="kitten icat"
 alias lg="lazygit"
 alias light='ln -sfn Catppuccin-Latte.conf ~/.config/kitty/current-theme.conf && kill -SIGUSR1 $(pgrep kitty) && reload_tmux'
