@@ -87,7 +87,9 @@ return {
     {
         "catgoose/nvim-colorizer.lua",
         opts = {
-            filetypes = {},
+            -- No auto-attach, only :ColorizerToggle. An empty list breaks setup on
+            -- nvim >= 0.13 (empty autocmd pattern is an error), so name a dummy filetype.
+            filetypes = { "colorizer-none" },
             parsers = { css = true, tailwind = { enable = true } },
             display = { mode = "virtualtext", virtualtext = { position = "eol" } },
         },
