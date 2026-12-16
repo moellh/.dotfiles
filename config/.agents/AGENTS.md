@@ -15,6 +15,7 @@
     - Arch has `pacman` and `yay` (or my custom install script `yay-install`) for installing/removing packages. Never install/remove packages yourself and instead tell me, when a package should be installed/removed, so i can do it for you.
 - Laptop `aspire`:
     - Contains NVIDIA GTX 1050 GPU.
+    - I usually install packages with `yay-install <package>` (my script in `~/.scripts/`), so suggest that command instead of `sudo pacman -S` or `yay -S`.
 
 ## Available Tools
 
