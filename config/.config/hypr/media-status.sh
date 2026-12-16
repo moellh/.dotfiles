@@ -77,13 +77,13 @@ extract_album_art() {
 	local tmp_file="${cache_file}.tmp.$$"
 
 	# Try to extract embedded artwork using ffmpeg (atomic: write to tmp, then mv)
-	if ffmpeg -y -i "$file_path" -an -vcodec copy -f image2pipe - 2>/dev/null | magick - "$tmp_file" 2>/dev/null && [[ -f "$tmp_file" && -s "$tmp_file" ]]; then
+	if ffmpeg -nostdin -y -i "$file_path" -an -vcodec copy -f image2pipe - 2>/dev/null | magick - "$tmp_file" 2>/dev/null && [[ -f "$tmp_file" && -s "$tmp_file" ]]; then
 		mv "$tmp_file" "$cache_file"
 		return 0
 	fi
 	rm -f "$tmp_file"
 
-	if ffmpeg -y -i "$file_path" -an -vcodec png -f image2pipe - 2>/dev/null | magick - "$tmp_file" 2>/dev/null && [[ -f "$tmp_file" && -s "$tmp_file" ]]; then
+	if ffmpeg -nostdin -y -i "$file_path" -an -vcodec png -f image2pipe - 2>/dev/null | magick - "$tmp_file" 2>/dev/null && [[ -f "$tmp_file" && -s "$tmp_file" ]]; then
 		mv "$tmp_file" "$cache_file"
 		return 0
 	fi
