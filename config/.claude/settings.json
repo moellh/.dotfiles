@@ -6,6 +6,7 @@
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -19,9 +20,14 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
       "effortLevel": "xhigh"
     }
   },
+  "awaySummaryEnabled": false,
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -29,6 +35,5 @@
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
   "autoCompactEnabled": true,
-  "voiceEnabled": true,
-  "awaySummaryEnabled": false
+  "voiceEnabled": true
 }
