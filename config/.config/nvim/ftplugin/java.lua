@@ -2,6 +2,10 @@ vim.opt.wrap = true
 vim.opt_local.tabstop = 4
 vim.opt_local.shiftwidth = 4
 
+if vim.g.vscode then
+    return
+end
+
 -- Java LSP (JDTLS) Configuration
 -- Requires: yay -S jdtls
 

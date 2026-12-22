@@ -5,5 +5,9 @@
 
 require("core.options")
 require("core.keymaps")
+if vim.g.vscode then
+    require("core.vscode")
+    return
+end
 require("core.autocommands")
 require("bootstrap")

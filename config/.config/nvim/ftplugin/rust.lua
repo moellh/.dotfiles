@@ -1,4 +1,7 @@
 -- Rust keymaps for rustaceanvim commands (see :h rustaceanvim)
+if vim.g.vscode then
+    return
+end
 
 local function map(lhs, args, desc)
     vim.keymap.set("n", lhs, function()
