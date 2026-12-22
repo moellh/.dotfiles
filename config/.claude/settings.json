@@ -27,13 +27,17 @@
       "effortLevel": "xhigh"
     }
   },
+  "autoCompactWindow": 1000000,
+  "advisorModel": "fable",
   "awaySummaryEnabled": false,
   "voice": {
     "enabled": true,
     "mode": "hold"
   },
   "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "autoCompactEnabled": true,
+  "wheelScrollAccelerationEnabled": false,
   "voiceEnabled": true
 }
