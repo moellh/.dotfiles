@@ -458,3 +458,4 @@ python-cairosvg, Molten SVG outputs
 python-pyperclip, Molten clipboard
 artcraft-launcher, Artcraft
 cppcheck, Für MISRA cppcheck bosch rexroth praktikum
+lld, linker for /home/henrikmoellmann/dev/token
