@@ -1,0 +1,230 @@
+{
+    "[python]": {
+        "editor.formatOnType": true
+    },
+    // no gutter '+' for agent comments: it covered the start of each line on hover
+    "antigravity.enableComments": false,
+    "breadcrumbs.filePath": "off",
+    "css.format.spaceAroundSelectorSeparator": true,
+    "diffEditor.codeLens": true,
+    "diffEditor.experimental.showEmptyDecorations": false,
+    "diffEditor.experimental.showMoves": true,
+    "diffEditor.experimental.useTrueInlineView": true,
+    "diffEditor.ignoreTrimWhitespace": true,
+    "editor.codeActionsOnSave": {},
+    "editor.codeLensFontFamily": "'JetBrainsMono NF', 'Jetbrains Mono', 'Source Code Pro', Consolas, 'Courier New', monospace",
+    "editor.cursorSurroundingLines": 8,
+    "editor.experimental.treeSitterTelemetry": false,
+    "editor.experimentalInlineEdit.enabled": true,
+    "editor.find.autoFindInSelection": "multiline",
+    "editor.fontFamily": "'JetBrainsMono NF', 'Jetbrains Mono', 'Source Code Pro', Consolas, 'Courier New', monospace",
+    "editor.fontLigatures": true,
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
+    "editor.glyphMargin": false,
+    "editor.guides.bracketPairs": "active",
+    // small gap between line numbers and text, room for the git change bars
+    "editor.lineDecorationsWidth": 10,
+    "editor.showFoldingControls": "never",
+    "editor.lineNumbers": "relative",
+    "editor.linkedEditing": true,
+    "editor.minimap.enabled": false,
+    "editor.minimap.maxColumn": 80,
+    "editor.minimap.renderCharacters": false,
+    "editor.minimap.showSlider": "always",
+    "editor.mouseWheelZoom": true,
+    "editor.renderLineHighlight": "all",
+    "editor.roundedSelection": false,
+    "editor.rulers": [
+        80,
+        120
+    ],
+    "editor.stickyScroll.maxLineCount": 3,
+    "editor.unicodeHighlight.includeComments": true,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "editor.wordWrap": "on",
+    "editor.wordWrapColumn": 81,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "files.exclude": {
+        "**/.DS_Store": false,
+        "**/.hg": false,
+        "**/.svn": false,
+        "**/CVS": false,
+        "**/Thumbs.db": false
+    },
+    "files.simpleDialog.enable": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "git.autofetch": true,
+    "git.openRepositoryInParentFolders": "always",
+    "github.copilot.editor.enableAutoCompletions": false,
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "yaml": false
+    },
+    "github.gitProtocol": "ssh",
+    "jupyter.askForKernelRestart": false,
+    "latex-workshop.bibtex-fields.sort.enabled": true,
+    "latex-workshop.latex.autoClean.run": "onBuilt",
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.synctex.gz",
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.idx",
+        "*.ind",
+        "*.lof",
+        "*.lot",
+        "*.out",
+        "*.toc",
+        "*.acn",
+        "*.acr",
+        "*.alg",
+        "*.glg",
+        "*.glo",
+        "*.gls",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.snm",
+        "*.synctex(busy)",
+        "*.synctex.gz(busy)",
+        "*.nav",
+        "*.vrb",
+        "*.bbl"
+    ],
+    "latex-workshop.latex.clean.subfolder.enabled": true,
+    // latex
+    "latex-workshop.view.pdf.viewer": "tab",
+    "redhat.telemetry.enabled": false,
+    "telemetry.telemetryLevel": "off",
+    "telemetry.feedback.enabled": false,
+    // Claude Code: one line per wheel notch (its default for VS Code scrolls ~3)
+    "terminal.integrated.env.linux": {
+        "CLAUDE_CODE_SCROLL_SPEED": "1"
+    },
+    "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
+    "todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "DONE",
+        "[ ]",
+        "[x]"
+    ],
+    "todo-tree.regex.enableMultiLine": true,
+    "todo-tree.regex.regex": "(//|#|%|<!--|;|/\\*|^|^[ \\t]*(-|\\d+.))\\s*($TAGS)",
+    "workbench.editor.editorActionsLocation": "default",
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.editor.tabSizing": "fixed",
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.limit.enabled": true,
+    "workbench.editor.limit.value": 10,
+    "workbench.editor.limit.excludeDirty": true,
+    "workbench.editor.limit.perEditorGroup": true,
+    "editor.inlayHints.enabled": "offUnlessPressed",
+    "editor.lightbulb.enabled": "off",
+    "editor.scrollbar.verticalScrollbarSize": 8,
+    "editor.overviewRulerBorder": false,
+    "workbench.sideBar.location": "right",
+    "workbench.tree.indent": 16,
+    "workbench.tree.renderIndentGuides": "always",
+    "editor.smoothScrolling": true,
+    "workbench.list.smoothScrolling": true,
+    "window.density.editorTabHeight": "compact",
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.pdf": "latex-workshop-pdf-hook"
+    },
+    "workbench.layoutControl.enabled": false,
+    "workbench.startupEditor": "none",
+    "workbench.preferredDarkColorTheme": "Moellh Dark",
+    "workbench.preferredHighContrastColorTheme": "Moellh Dark",
+    "workbench.preferredHighContrastLightColorTheme": "Light Modern",
+    "window.commandCenter": false,
+    "workbench.activityBar.location": "bottom",
+    "diffEditor.maxComputationTime": 0,
+    "window.titleBarStyle": "native",
+    "window.customTitleBarVisibility": "never",
+    "window.menuBarVisibility": "toggle",
+    "git.confirmSync": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "chat.disableAIFeatures": true,
+    "chat.mcp.gallery.enabled": true,
+    "chat.viewSessions.orientation": "stacked",
+    "workbench.browser.enableChatTools": true,
+    "files.autoSave": "afterDelay",
+    "workbench.colorTheme": "Moellh Dark",
+    "workbench.preferredLightColorTheme": "Moellh Light",
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.newLook": true,
+    "claudeCode.allowDangerouslySkipPermissions": true,
+    "claudeCode.initialPermissionMode": "bypassPermissions",
+    "notebook.markup.fontFamily": "'Inter', Helvetica, Arial, sans-serif",
+    "notebook.markup.fontSize": 16,
+    "notebook.output.fontFamily": "'JetBrainsMono NF', 'JetBrains Mono', monospace",
+    "workbench.colorCustomizations": {
+        "[Moellh Dark]": {
+            "notebook.editorBackground": "#000000",
+            "notebook.cellEditorBackground": "#111111",
+            "notebook.cellBorderColor": "#222222",
+            "notebook.focusedCellBorder": "#0073ff",
+            "notebook.focusedEditorBorder": "#0073ff",
+            "notebook.selectedCellBackground": "#0073ff18",
+            "notebook.outputContainerBackgroundColor": "#080808",
+            "notebook.cellToolbarSeparator": "#222222"
+        },
+        "[Moellh Light]": {
+            "notebook.editorBackground": "#ffffff",
+            "notebook.cellEditorBackground": "#f6f6f6",
+            "notebook.cellBorderColor": "#dddddd",
+            "notebook.focusedCellBorder": "#0073ff",
+            "notebook.focusedEditorBorder": "#0073ff",
+            "notebook.selectedCellBackground": "#0073ff18",
+            "notebook.outputContainerBackgroundColor": "#fafafa",
+            "notebook.cellToolbarSeparator": "#dddddd"
+        }
+    },
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+    "vscode-neovim.highlightGroups.highlights": {
+        "IncSearch": {
+            "backgroundColor": "theme.editor.findMatchBackground"
+        },
+        "CurSearch": {
+            "backgroundColor": "theme.editor.findMatchBackground"
+        },
+        "Search": {
+            "backgroundColor": "theme.editor.findMatchHighlightBackground"
+        },
+        "Substitute": {
+            "backgroundColor": "theme.editor.foreground",
+            "color": "theme.editor.background"
+        },
+        "FlashBackdrop": {
+            "color": "#6c7086"
+        },
+        "FlashMatch": {
+            "backgroundColor": "#313244",
+            "color": "#89b4fa",
+            "border": "1px solid #89b4fa"
+        },
+        "FlashCurrent": {
+            "backgroundColor": "#313244",
+            "color": "#a6e3a1",
+            "border": "1px solid #a6e3a1"
+        },
+        "FlashLabel": {
+            "backgroundColor": "#cba6f7",
+            "color": "#000000"
+        }
+    }
+}

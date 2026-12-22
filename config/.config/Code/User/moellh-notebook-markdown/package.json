@@ -1,0 +1,33 @@
+{
+  "name": "moellh-notebook-markdown-style",
+  "displayName": "Moellh Notebook Markdown Style",
+  "description": "Obsidian-inspired (moellh) styling for VS Code Jupyter notebook Markdown cells.",
+  "version": "0.1.0",
+  "publisher": "moellh",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Themes"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "notebookRenderer": [
+      {
+        "id": "moellh.notebook-markdown-style",
+        "displayName": "Moellh Notebook Markdown Style",
+        "entrypoint": {
+          "extends": "vscode.markdown-it-renderer",
+          "path": "./renderer.js"
+        }
+      }
+    ]
+  }
+}

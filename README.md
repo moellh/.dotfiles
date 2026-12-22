@@ -45,6 +45,8 @@ Machine-specific shell settings go into `~/.zshrc.local` (not in git), which `.z
 - MPD + RMPC (music) in `.config/mpd/`, `.config/rmpc/`, visualizer Cava in `.config/cava/`
 - mpv (with upscaling shaders) in `.config/mpv/`
 - Yazi, btop, zellij, glow, ghostty and zed in their `.config/` folders
+- VS Code settings and keybindings in `.config/Code/User/`, with two own extensions there: `moellh-theme/` (Moellh
+  Dark/Light) and `moellh-notebook-markdown/` (notebook Markdown style); install or update each with its `install.sh`
 - Tailscale port bridges (`bridge-ctl`, Waybar module) in `.config/bridges/`
 - Local LLMs (llama.cpp profiles) in `.config/llm/`, see its README
 

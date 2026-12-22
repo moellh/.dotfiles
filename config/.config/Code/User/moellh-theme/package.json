@@ -1,0 +1,28 @@
+{
+  "name": "moellh-theme",
+  "displayName": "Moellh Theme",
+  "description": "Black, Obsidian-like dark theme with medium-saturated Catppuccin syntax colors (plus a matching light theme).",
+  "version": "0.1.0",
+  "publisher": "moellh",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Moellh Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moellh-dark.json"
+      },
+      {
+        "label": "Moellh Light",
+        "uiTheme": "vs",
+        "path": "./themes/moellh-light.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+/*
+ * Obsidian-inspired (moellh) styling for VS Code notebook Markdown cells.
+ * Adapted from ~/Documents/devault/.obsidian/appearance.json and snippets/moellh.css.
+ */
+
+:host {
+	--moellh-accent: #0073ff;
+	--moellh-text-normal: var(--vscode-editor-foreground);
+	--moellh-text-muted: var(--vscode-descriptionForeground, #666666);
+	--moellh-text-highlight: var(--vscode-editor-foreground);
+	--moellh-text-selection: hsla(213, 100%, 50%, 0.25);
+	--moellh-text-highlight-bg: hsla(213, 100%, 50%, 0.3);
+	--moellh-bg-secondary: var(--vscode-textBlockQuote-background, rgba(127, 127, 127, 0.08));
+	--moellh-code-bg: var(--vscode-textCodeBlock-background, rgba(127, 127, 127, 0.12));
+	--moellh-border: var(--vscode-panel-border, rgba(127, 127, 127, 0.25));
+}
+
+:host-context(body.vscode-light) {
+	--moellh-accent: #0073ff;
+	--moellh-text-normal: #222222;
+	--moellh-text-muted: #666666;
+	--moellh-text-highlight: #000000;
+	--moellh-text-selection: hsla(213, 100%, 50%, 0.25);
+	--moellh-text-highlight-bg: hsla(213, 100%, 50%, 0.3);
+	--moellh-bg-secondary: #f6f6f6;
+	--moellh-code-bg: #f0f0f0;
+	--moellh-border: #dddddd;
+}
+
+:host-context(body.vscode-dark),
+:host-context(body.vscode-high-contrast) {
+	--moellh-accent: #0073ff;
+	--moellh-text-normal: #dddddd;
+	--moellh-text-muted: #999999;
+	--moellh-text-highlight: #ffffff;
+	--moellh-text-selection: hsla(213, 100%, 50%, 0.3);
+	--moellh-text-highlight-bg: hsla(213, 100%, 50%, 0.4);
+	--moellh-bg-secondary: #111111;
+	--moellh-code-bg: #161616;
+	--moellh-border: #2a2a2a;
+}
+
+/* Reading column and base typography */
+#preview {
+	max-width: 900px;
+	margin-left: auto;
+	margin-right: auto;
+	box-sizing: border-box;
+	font-family: 'Inter', Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--moellh-text-normal);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background-color: var(--moellh-text-selection);
+}
+
+/* Headings: Obsidian-like bold hierarchy */
+#preview h1,
+#preview h2,
+#preview h3,
+#preview h4,
+#preview h5,
+#preview h6 {
+	color: var(--moellh-text-highlight);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	border-bottom: none;
+	margin-top: 1.25em;
+	margin-bottom: 0.5em;
+}
+
+#preview h1 {
+	font-size: 1.802em;
+	font-weight: 700;
+	line-height: 1.2;
+	padding-top: 0.8em;
+}
+
+#preview h1:first-child {
+	margin-top: 0;
+	padding-top: 0.2em;
+}
+
+#preview h2 {
+	font-size: 1.5em;
+	line-height: 1.25;
+}
+
+#preview h3 {
+	font-size: 1.25em;
+	line-height: 1.3;
+}
+
+#preview h4 {
+	font-size: 1.1em;
+	line-height: 1.35;
+}
+
+#preview h5 {
+	font-size: 1em;
+	line-height: 1.4;
+}
+
+#preview h6 {
+	font-size: 0.92em;
+	line-height: 1.4;
+	color: var(--moellh-text-muted);
+}
+
+/* Paragraphs and lists */
+#preview p {
+	margin-top: 0;
+	margin-bottom: 0.8em;
+}
+
+#preview ul,
+#preview ol {
+	margin-top: 0.35em;
+	margin-bottom: 0.8em;
+	padding-left: 1.6em;
+}
+
+#preview li {
+	margin-bottom: 0.25em;
+}
+
+#preview li > p {
+	margin-bottom: 0.45em;
+}
+
+#preview li::marker {
+	color: var(--moellh-text-muted);
+}
+
+/* Bold & italic use highlight white (moellh.css) */
+#preview strong,
+#preview b,
+#preview em,
+#preview i {
+	color: var(--moellh-text-highlight);
+}
+
+#preview strong,
+#preview b {
+	font-weight: 600;
+}
+
+/* Links: normal text color + subtle 50% underline (moellh.css) */
+#preview a,
+#preview a:visited {
+	color: var(--moellh-text-normal);
+	text-decoration-line: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+	text-decoration-style: solid;
+	text-underline-offset: 2px;
+}
+
+#preview a:hover {
+	color: var(--moellh-text-highlight);
+	text-decoration-color: color-mix(in srgb, currentColor 85%, transparent);
+}
+
+/* Inline code & code blocks */
+#preview code {
+	font-family: 'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', monospace;
+	font-size: 0.875em;
+	color: var(--moellh-text-highlight);
+	background-color: var(--moellh-code-bg);
+	padding: 0.12em 0.35em;
+	border-radius: 4px;
+}
+
+#preview pre,
+#preview .vscode-code-block {
+	background-color: var(--moellh-bg-secondary);
+	border: 1px solid var(--moellh-border);
+	border-radius: 6px;
+	padding: 12px 14px;
+	margin: 0.85em 0;
+	overflow-x: auto;
+	box-sizing: border-box;
+}
+
+#preview pre code,
+#preview .vscode-code-block code {
+	background-color: transparent;
+	color: var(--moellh-text-normal);
+	padding: 0;
+	border-radius: 0;
+	font-size: 0.875em;
+	line-height: 1.5;
+}
+
+/* Mark highlights (moellh.css) */
+#preview mark {
+	background-color: var(--moellh-text-highlight-bg);
+	color: var(--moellh-text-highlight);
+	border-radius: 3px;
+	padding: 2px 3px;
+}
+
+#preview mark .katex {
+	padding: 3px;
+	border-radius: 3px;
+}
+
+/* Images: centered with white background and rounded corners (moellh.css) */
+#preview img {
+	background-color: #ffffff;
+	border-radius: 10px;
+	display: block;
+	margin: 0.9em auto;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Blockquotes: Obsidian clean thin left border */
+#preview blockquote {
+	margin: 0.85em 0;
+	padding: 0.25em 0 0.25em 1em;
+	border-left: 2px solid var(--moellh-accent);
+	background-color: transparent;
+	color: var(--moellh-text-normal);
+}
+
+#preview blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+/* Tables: subtle Obsidian borders & header shading */
+#preview table {
+	border-collapse: collapse;
+	border-spacing: 0;
+	margin: 0.9em 0;
+	width: auto;
+	max-width: 100%;
+}
+
+#preview table th,
+#preview table td {
+	border: 1px solid var(--moellh-border);
+	padding: 6px 12px;
+}
+
+#preview table > thead > tr > th {
+	background-color: var(--moellh-bg-secondary);
+	color: var(--moellh-text-highlight);
+	font-weight: 600;
+	border-bottom: 1px solid var(--moellh-border);
+}
+
+#preview table > tbody > tr + tr > td {
+	border-top: 1px solid var(--moellh-border);
+}
+
+/* Horizontal rules */
+#preview hr {
+	border: 0;
+	height: 1px;
+	border-bottom: 1px solid var(--moellh-border);
+	margin: 1.5em 0;
+}
+
+/* KaTeX display math spacing */
+#preview .katex-block {
+	margin: 0.9em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
